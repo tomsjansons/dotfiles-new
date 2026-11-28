@@ -1,3 +1,12 @@
+-- rest.nvim's luarocks deps (xml2lua, mimetypes) keep their modules at the
+-- repo root, not under lua/, so make them requirable via package.path.
+local opt = vim.fn.stdpath("data") .. "/site/pack/core/opt/"
+package.path = table.concat({
+	opt .. "xml2lua/?.lua",
+	opt .. "lua-mimetypes/?.lua",
+	package.path,
+}, ";")
+
 vim.pack.add({
 	{ src = "https://github.com/rest-nvim/rest.nvim" },
 })
