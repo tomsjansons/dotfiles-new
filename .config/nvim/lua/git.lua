@@ -250,3 +250,60 @@ wk.add({
 vim.keymap.set("n", "<leader>ggp", "<cmd>Octo pr list<cr>", { desc = "Github PRs list" })
 vim.keymap.set("n", "<leader>ggp", "<cmd>Octo pr list<cr>", { desc = "Github PRs list" })
 vim.keymap.set("n", "<leader>ggr", "<cmd>Octo review<cr>", { desc = "Github PR review" })
+
+-- Find a GitHub PR url under the cursor; returns host, repo ("owner/name"), number
+local function gh_pr_url_under_cursor()
+	local line = vim.api.nvim_get_current_line()
+	local col = vim.api.nvim_win_get_cursor(0)[2] + 1
+	local init = 1
+	while true do
+		local s, e, host, repo, number = line:find("https?://([%w%.%-]+)/([%w%._%-]+/[%w%._%-]+)/pull/(%d+)", init)
+		if not s then
+			return nil
+		end
+		-- extend the match over any trailing path (/files, /commits/...) so the cursor can sit anywhere on the url
+		local tail_end = line:find("[%s%)%]>\"'`]", e + 1)
+		local url_end = tail_end and tail_end - 1 or #line
+		if col >= s and col <= url_end then
+			return host, repo, number
+		end
+		init = e + 1
+	end
+end
+
+local function octo_review_pr_under_cursor()
+	local host, repo, number = gh_pr_url_under_cursor()
+	if not host then
+		return
+	end
+
+	vim.cmd(string.format("edit octo://%s/%s/pull/%s", host, repo, number))
+	local bufnr = vim.api.nvim_get_current_buf()
+
+	-- octo loads the PR asynchronously; wait until the buffer has its PR data before starting the review
+	local timer = vim.uv.new_timer()
+	local elapsed = 0
+	timer:start(100, 100, vim.schedule_wrap(function()
+		elapsed = elapsed + 100
+		local buffer = _G.octo_buffers and _G.octo_buffers[bufnr]
+		local ready = buffer and buffer.node ~= nil
+		if ready or elapsed >= 20000 or not vim.api.nvim_buf_is_valid(bufnr) then
+			timer:stop()
+			timer:close()
+			if not ready then
+				vim.notify("Timed out loading PR " .. repo .. "#" .. number, vim.log.levels.WARN)
+				return
+			end
+			if vim.api.nvim_get_current_buf() ~= bufnr then
+				local win = vim.fn.bufwinid(bufnr)
+				if win == -1 then
+					return
+				end
+				vim.api.nvim_set_current_win(win)
+			end
+			vim.cmd("Octo review")
+		end
+	end))
+end
+
+vim.keymap.set("n", "<leader>ggx", octo_review_pr_under_cursor, { desc = "Github PR review (url under cursor)" })
