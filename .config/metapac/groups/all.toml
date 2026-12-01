@@ -1,15 +1,6 @@
 arch = { packages = [
   "7zip", # Archive/compression utility for creating and extracting .7z, zip, tar, and other archives.
   "age",
-  "android-emulator", # Android emulator runtime for testing Android apps and images locally.
-  "android-google-apis-playstore-x86-64-system-image", # Google Play-enabled Android system image used by the Android emulator.
-  "android-ndk", # Native Development Kit for compiling C/C++/Rust native code for Android.
-  "android-platform", # Android SDK platform files required to build apps for a target Android API level.
-  "android-sdk-build-tools", # Android build tools such as aapt, aidl, zipalign, and apksigner.
-  "android-sdk-cmdline-tools-latest", # Android SDK command-line manager tools, including sdkmanager and avdmanager.
-  "android-sdk-platform-tools", # ADB and Fastboot tools for Android device debugging and flashing.
-  "android-tools", # Arch-provided Android platform utilities, mainly adb and fastboot.
-  "android-udev", # udev rules so adb/fastboot can access USB devices without root.
   "ansible", # Automation tool for provisioning machines and applying repeatable system configuration.
   "archiso", # Arch Linux ISO creation tools for building custom installer or recovery images.
   "asciinema", # Terminal session recorder for capturing demos and command-line workflows.
@@ -25,7 +16,6 @@ arch = { packages = [
   "cargo-binstall", # Installs prebuilt Rust binaries; metapac's cargo backend uses it (binstall = true).
   "cups", # Printing system service.
   "cups-pdf", # Virtual PDF printer for CUPS.
-  "cursor-bin", # Cursor AI code editor.
   "ddcutil", # Controls external monitor settings over DDC/CI, such as brightness and input source.
   "discord", # Discord desktop chat client.
   "dnsmasq", # Lightweight DNS/DHCP/TFTP server for local development networks and virtualization.
@@ -33,7 +23,6 @@ arch = { packages = [
   "docker-buildx", # Extended Docker build command with BuildKit and multi-platform build support.
   "docker-compose", # Compose CLI for running multi-container development stacks.
   "efibootmgr", # Manages UEFI boot entries from Linux.
-  "endcord", # Terminal Discord client.
   "exfatprogs", # exFAT tools for USB sticks/SD cards.
   "eza", # Modern ls replacement with colors, icons, and git status.
   "fd", # Fast find replacement used for file search in shell/editor workflows.
@@ -62,12 +51,10 @@ arch = { packages = [
   "handy-bin", # Handy utility/app package from AUR; kept for its desktop workflow features.
   "helium-browser-bin", # Helium Chromium-based browser.
   "herdr-bin", # herdr terminal tool.
-  "hex-bin", # hex app.
   "htop", # Interactive process and resource monitor.
   "imagemagick", # Image conversion and manipulation command-line toolkit.
   "intel-media-driver", # Intel VA-API media driver for hardware video acceleration.
   "intel-ucode", # Intel CPU microcode updates loaded at boot.
-  "iwd", # Wireless network daemon for Wi-Fi management.
   "jq", # JSON processor used in shell scripts and API work.
   "k9s", # Terminal UI for inspecting and managing Kubernetes clusters.
   "kcharselect", # KDE character picker for Unicode symbols.
@@ -148,8 +135,6 @@ arch = { packages = [
   "tailscale", # Mesh VPN client for private connectivity between your devices.
   "tailwindcss-language-server", # Language server for Tailwind CSS completions and diagnostics.
   "tealdeer", # Fast tldr client for concise command examples.
-  "tmux", # Terminal multiplexer for persistent shell sessions.
-  "tolaria-bin", # Tolaria app.
   "totem", # GNOME video player.
   "traceroute", # Network path diagnostic tool.
   "tree-sitter-cli", # Parser generator CLI used by editors and language tooling.
@@ -157,7 +142,6 @@ arch = { packages = [
   "ttf-firacode-nerd", # FiraCode Nerd Font with ligatures and glyphs/icons.
   "ungoogled-chromium-bin", # Chromium browser build with Google integration removed.
   "valgrind", # Memory/debugging profiler for native programs.
-  "valkey", # Redis-compatible in-memory datastore/server.
   "vcpkg", # C/C++ package manager for native development dependencies.
   "vim", # Classic terminal editor, useful as a fallback and for remote systems.
   "virt-manager", # GUI for managing libvirt/QEMU virtual machines.
@@ -166,11 +150,11 @@ arch = { packages = [
   "wget", # Command-line file downloader.
   "wireplumber", # PipeWire session/policy manager.
   "wl-clipboard", # Wayland clipboard command-line tools wl-copy and wl-paste.
+  "wl-kbptr", # Keyboard-driven mouse pointer control for Wayland (AUR; no prebuilt binary upstream, small meson build).
   "worktrunk", # Work/project organization utility package kept in your desktop tooling set.
   "wpa_supplicant", # Wi-Fi authentication daemon, useful as backend/fallback for wireless networking.
   "xdg-desktop-portal-gnome", # Desktop portal backend for sandboxed apps, screen sharing, and file pickers.
   "xdg-utils", # Standard xdg-open and desktop integration helper scripts.
-  "xonsh", # Python-powered shell for interactive use and scripting.
   "xorg-xwayland", # Xwayland compatibility server for running X11 apps under Wayland.
   "xwayland-satellite", # Rootless Xwayland helper for compositors without built-in Xwayland management.
   "yaak-bin", # Yaak API client (REST/GraphQL/gRPC).
