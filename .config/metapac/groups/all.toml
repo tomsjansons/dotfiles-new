@@ -51,6 +51,7 @@ arch = { packages = [
   "handy-bin", # Handy utility/app package from AUR; kept for its desktop workflow features.
   "helium-browser-bin", # Helium Chromium-based browser.
   "herdr-bin", # herdr terminal tool.
+  "heron-bin", # Mail/calendar/Discord sync daemon (herond user unit) + Noctalia plugin; from the custom paru PKGBUILD repo [heron].
   "htop", # Interactive process and resource monitor.
   "imagemagick", # Image conversion and manipulation command-line toolkit.
   "intel-media-driver", # Intel VA-API media driver for hardware video acceleration.
@@ -74,6 +75,7 @@ arch = { packages = [
   "lmstudio-bin", # LM Studio desktop app for running and managing local LLMs.
   "loupe", # GNOME image viewer.
   "luarocks", # Lua package manager, useful for Neovim/Lua tooling.
+  "magpie-bin", # Screenshot library/editor + Noctalia plugin; from the custom paru PKGBUILD repo [magpie] (NOT the unrelated AUR "magpie").
   "man-db", # Manual page database and man command support.
   "mariadb", # MariaDB database server/client for local development.
   "metapac", # Declarative package manager used to manage this package manifest.

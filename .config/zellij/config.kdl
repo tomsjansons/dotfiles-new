@@ -20,30 +20,6 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "normal"
         }
-        bind "Alt p" {
-          LaunchOrFocusPlugin "file:/home/toms/.config/zellij/plugins/pi-status.wasm" {
-            move_to_focused_tab true
-            width "28"
-            skip_plugin_cache true
-          }
-          MovePane "Left"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-          Resize "Decrease Right"
-        }
-
     }
     locked {
         bind "Alt g" { SwitchToMode "normal"; }
