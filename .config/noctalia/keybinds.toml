@@ -1,0 +1,4 @@
+# Emacs-style list navigation (launcher and other Noctalia lists)
+[keybinds]
+up = [ "Up", "Ctrl+P" ]
+down = [ "Down", "Ctrl+N" ]
