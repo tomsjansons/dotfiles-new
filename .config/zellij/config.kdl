@@ -14,7 +14,7 @@ keybinds clear-defaults=true {
         bind "Alt c" { CloseFocus; }
         bind "Alt w" { ToggleFloatingPanes; }
         bind "Alt q" {
-            LaunchOrFocusPlugin "session-manager" {
+            LaunchOrFocusPlugin "zellij:session-manager" {
                 floating true
                 move_to_focused_tab true
             }
@@ -145,7 +145,7 @@ keybinds clear-defaults=true {
         bind "Alt S" { SwitchToMode "normal"; }
         bind "Ctrl s" { SwitchToMode "scroll"; }
         bind "w" {
-            LaunchOrFocusPlugin "session-manager" {
+            LaunchOrFocusPlugin "zellij:session-manager" {
                 floating true
                 move_to_focused_tab true
             }
@@ -267,11 +267,11 @@ plugins {
         cwd "/"
     }
     plugin-manager location="zellij:plugin-manager"
-    session-manager location="file:/home/toms/.config/zellij/plugins/session-manager.wasm"
+    session-manager location="zellij:session-manager"
     status-bar location="zellij:status-bar"
     strider location="zellij:strider"
     tab-bar location="zellij:tab-bar"
-    welcome-screen location="file:/home/toms/.config/zellij/plugins/session-manager.wasm" {
+    welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
 }
