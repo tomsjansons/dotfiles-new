@@ -19,9 +19,6 @@ arch = { packages = [
   "ddcutil", # Controls external monitor settings over DDC/CI, such as brightness and input source.
   "discord", # Discord desktop chat client.
   "dnsmasq", # Lightweight DNS/DHCP/TFTP server for local development networks and virtualization.
-  "docker", # Container runtime and daemon for local development services.
-  "docker-buildx", # Extended Docker build command with BuildKit and multi-platform build support.
-  "docker-compose", # Compose CLI for running multi-container development stacks.
   "efibootmgr", # Manages UEFI boot entries from Linux.
   "exfatprogs", # exFAT tools for USB sticks/SD cards.
   "eza", # Modern ls replacement with colors, icons, and git status.
@@ -62,7 +59,7 @@ arch = { packages = [
   "keepassxc", # Local password manager and secret vault.
   "keyd", # Key remapping daemon.
   "kubectl", # Kubernetes command-line client.
-  "lazydocker", # Terminal UI for Docker containers, images, logs, and compose stacks.
+  "lazydocker", # Terminal UI for containers, images, logs, and compose stacks (talks to the Podman socket via DOCKER_HOST).
   "lazygit", # Terminal UI for git repositories.
   "lib32-vulkan-intel", # 32-bit Intel Vulkan driver (Steam/Proton).
   "libguestfs", # Library/runtime used by guestfs tools for VM disk access.
@@ -107,6 +104,9 @@ arch = { packages = [
   "pipewire-jack", # JACK compatibility layer routed through PipeWire.
   "pipewire-pulse", # PulseAudio compatibility server routed through PipeWire.
   "pmtiles", # PMTiles geospatial tile archive tool.
+  "podman", # Daemonless, rootless container engine for local development services (replaces Docker).
+  "podman-compose", # Compose CLI for running multi-container development stacks on Podman.
+  "podman-docker", # Provides a `docker` command shim that forwards to podman, for scripts/tools expecting docker.
   "polkit-gnome", # Graphical PolicyKit authentication agent for privilege prompts.
   "postgresql", # PostgreSQL database server/client for local development.
   "power-profiles-daemon", # Power mode daemon used by desktops to switch performance/balanced/power-saver modes.

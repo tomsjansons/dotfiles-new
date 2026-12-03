@@ -91,6 +91,7 @@ export XDG_DATA_DIRS=/var/lib/flatpak/exports/share
 export XDG_DATA_DIRS=$XDG_DATA_DIRS:/home/toms/.local/share/flatpak/exports/share
 export XDG_DATA_DIRS=$XDG_DATA_DIRS:/usr/share
 export KUBECONFIG=/home/toms/.kube/config
+export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$UID}/podman/podman.sock"  # point docker-API clients (lazydocker etc.) at the rootless podman socket (systemctl --user enable --now podman.socket)
 export TERMINAL=ghostty
 export RIPGREP_CONFIG_PATH=/home/toms/.config/ripgrep/config
 export VCPKG_ROOT="/home/toms/vcpkg"
