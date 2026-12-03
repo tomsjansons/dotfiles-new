@@ -96,6 +96,8 @@ export TERMINAL=ghostty
 export RIPGREP_CONFIG_PATH=/home/toms/.config/ripgrep/config
 export VCPKG_ROOT="/home/toms/vcpkg"
 export SHARP_IGNORE_GLOBAL_LIBVIPS=1  # system libvips (dep of appstream) makes sharp build from source and fail during `pnpm update --global`; use its prebuilt binary
+export PUPPETEER_SKIP_DOWNLOAD=1  # puppeteer postinstall (via howcode/agentic-cli) unzips Chrome with extract-zip, which silently dies mid-extract on Node 26 -> half-installed cache -> `pnpm update --global` (mpup) fails
+export PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium  # use system chromium (kept current by pacman) instead of the downloaded one
 alias mpup="metapac update-all && metapac sync && metapac clean"  # full upgrade + reconcile with ~/.config/metapac
 alias source-me="source ~/.zshrc"
 alias lsa="eza --long --all --icons=always --git --time-style=long-iso --octal-permissions --no-user"
