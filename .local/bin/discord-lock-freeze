@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Freeze Discord while the session is locked so pushes go to the phone.
+set -u
+session_id() {
+  loginctl list-sessions --no-legend | awk -v u="$USER" '$3==u && $4=="seat0"{print $1; exit}'
+}
+state=""
+trap 'pkill -CONT -x Discord' EXIT
+while :; do
+  sid=$(session_id)
+  locked=$( [ -n "$sid" ] && loginctl show-session "$sid" -p LockedHint --value 2>/dev/null )
+  if [ "$locked" = yes ] && [ "$state" != frozen ]; then
+    pkill -STOP -x Discord && echo "locked: Discord frozen"
+    state=frozen
+  elif [ "$locked" != yes ] && [ "$state" != running ]; then
+    pkill -CONT -x Discord && echo "unlocked: Discord resumed"
+    state=running
+  fi
+  sleep 5
+done

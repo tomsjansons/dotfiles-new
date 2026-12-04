@@ -1,0 +1,9 @@
+[Unit]
+Description=Freeze Discord while the screen is locked
+
+[Service]
+ExecStart=%h/.local/bin/discord-lock-freeze
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
