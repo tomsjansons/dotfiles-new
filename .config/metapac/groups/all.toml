@@ -11,7 +11,6 @@ arch = { packages = [
   "base-devel", # Compiler and build toolchain group used for AUR packages and local development.
   "bat", # Syntax-highlighting replacement for cat, used for readable file previews.
   "bind", # DNS utilities such as dig and nslookup for DNS diagnostics.
-  "blender", # 3D modelling, animation and rendering suite.
   "bluez-utils", # Bluetooth command-line utilities and services for pairing and managing devices.
   "cargo-binstall", # Installs prebuilt Rust binaries; metapac's cargo backend uses it (binstall = true).
   "cups", # Printing system service.
