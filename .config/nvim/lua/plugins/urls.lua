@@ -34,7 +34,7 @@ local function remote_origin(key, machine, path)
 	end
 	local ok, res = pcall(function()
 		return vim.system(
-			{ "t3code-nvim", "term", "--key", key, "--machine", machine, "--cwd", path, "--print" },
+			{ vim.env.T3CODE_NVIM_BIN or "t3code-nvim", "term", "--key", key, "--machine", machine, "--cwd", path, "--print" },
 			{ text = true }
 		):wait(5000)
 	end)
@@ -123,26 +123,37 @@ local function match_at_cursor(line, col, pattern)
 	end
 end
 
+local GH_URL = "https?://github%.com/[%w%-_.]+/[%w%-_.]+/[%a]+/%d+"
+
+-- GitHub issue/PR URL -> beghu.dev URL, else nil.
+local function beghu_of_github(gh)
+	local repo, kind, num = gh:match("github%.com/([%w%-_.]+/[%w%-_.]+)/(%a+)/(%d+)")
+	if kind == "issues" or kind == "pull" then
+		return string.format("%s/%s/%s/%s", BEGHU, repo, kind, num)
+	end
+end
+
+-- "#1234" -> beghu.dev URL in the current repo, else nil.
+local function beghu_of_ref(ref)
+	local repo = current_repo()
+	if repo then
+		return string.format("%s/%s/issues/%s", BEGHU, repo, ref:match("%d+"))
+	end
+end
+
 -- GitHub issue/PR URL or #1234 under cursor -> beghu.dev URL, else nil.
 local function beghu_url_under_cursor()
 	local line = vim.api.nvim_get_current_line()
 	local col = vim.api.nvim_win_get_cursor(0)[2] + 1
 
-	local gh = match_at_cursor(line, col, "https?://github%.com/[%w%-_.]+/[%w%-_.]+/[%a]+/%d+")
-	if gh then
-		local repo, kind, num = gh:match("github%.com/([%w%-_.]+/[%w%-_.]+)/(%a+)/(%d+)")
-		if kind == "issues" or kind == "pull" then
-			return string.format("%s/%s/%s/%s", BEGHU, repo, kind, num)
-		end
+	local gh = match_at_cursor(line, col, GH_URL)
+	local url = gh and beghu_of_github(gh)
+	if url then
+		return url
 	end
 
 	local ref = match_at_cursor(line, col, "#%d+")
-	if ref then
-		local repo = current_repo()
-		if repo then
-			return string.format("%s/%s/issues/%s", BEGHU, repo, ref:sub(2))
-		end
-	end
+	return ref and beghu_of_ref(ref)
 end
 
 vim.keymap.set("n", "gx", function()
@@ -153,3 +164,20 @@ vim.keymap.set("n", "gx", function()
 		vim.cmd("URLOpenUnderCursor")
 	end
 end, { desc = "Open URL (GitHub issues/PRs and #123 via beghu)" })
+
+-- Visual gx: a selected GitHub issue/PR URL, "#1234" or "1234" goes to beghu; anything else
+-- opens as-is, like the built-in visual gx.
+vim.keymap.set("x", "gx", function()
+	local text = vim.trim(table.concat(vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() }), "\n"))
+	vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "nx", false)
+	local url
+	if text:match("^#?%d+$") then
+		url = beghu_of_ref(text)
+		if not url then
+			return vim.notify("gx: no GitHub repo for " .. text, vim.log.levels.WARN)
+		end
+	elseif text:match("^" .. GH_URL) then
+		url = beghu_of_github(text)
+	end
+	vim.ui.open(url or text)
+end, { desc = "Open selection (GitHub issues/PRs and #123 via beghu)" })
