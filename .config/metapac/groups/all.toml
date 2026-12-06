@@ -49,6 +49,7 @@ arch = { packages = [
   "herdr-bin", # herdr terminal tool.
   "heron-bin", # Mail/calendar/Discord sync daemon (herond user unit) + Noctalia plugin; from the custom paru PKGBUILD repo [heron].
   "htop", # Interactive process and resource monitor.
+  "iwd", # iwd for NetworkManager
   "imagemagick", # Image conversion and manipulation command-line toolkit.
   "intel-media-driver", # Intel VA-API media driver for hardware video acceleration.
   "intel-ucode", # Intel CPU microcode updates loaded at boot.
@@ -191,10 +192,7 @@ cargo = { packages = [
 flatpak = { repos = [
   { name = "system:flathub", options = { url = "https://dl.flathub.org/repo/" } }, # Flathub remote repository used as the source for the system Flatpak apps below.
 ], packages = [
-  { name = "system:be.alexandervanhee.gradia", options = { remote = "flathub" } }, # Gradia screenshot annotation tool installed system-wide from Flathub.
-  { name = "system:com.rustdesk.RustDesk", options = { remote = "flathub" } }, # RustDesk remote desktop client installed system-wide from Flathub.
-  { name = "system:io.beekeeperstudio.Studio", options = { remote = "flathub" } }, # Beekeeper Studio SQL client.
-  { name = "system:org.kde.kdenlive", options = { remote = "flathub" } }, # Kdenlive video editor installed from Flathub.
+  { name = "system:com.rustdesk.RustDesk", options = { remote = "flathub" } } # RustDesk remote desktop client installed system-wide from Flathub.
 ] }
 pnpm = { packages = [
   "@earendil-works/pi-coding-agent", # Pi coding agent CLI/runtime used for this coding-assistant environment.
