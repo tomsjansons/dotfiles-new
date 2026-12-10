@@ -1,6 +1,6 @@
 vim.pack.add({ { src = "https://github.com/sontungexpt/url-open" } })
 
-require("url-open").setup({})
+require("url-open").setup({ native_mapping = false })
 
 local BEGHU = "https://beghu.dev"
 
@@ -161,7 +161,7 @@ vim.keymap.set("n", "gx", function()
 	if url then
 		vim.ui.open(url)
 	else
-		vim.cmd("URLOpenUnderCursor")
+		require("url-open").open_url_under_cursor()
 	end
 end, { desc = "Open URL (GitHub issues/PRs and #123 via beghu)" })
 

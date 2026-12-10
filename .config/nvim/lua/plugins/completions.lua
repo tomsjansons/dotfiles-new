@@ -11,14 +11,20 @@ local function build_blink()
 		return
 	end
 
-	local ok_build, err = pcall(function()
-		cmp.build({ force = true }):pwait()
-	end)
-	if ok_build then
-		vim.notify("Building blink done", vim.log.levels.INFO)
-	else
-		vim.notify("Building blink failed: " .. tostring(err), vim.log.levels.ERROR)
-	end
+	-- Build in the background: blocking on it (pwait) froze the UI for the whole
+	-- multi-minute LTO build. Until it finishes, blink uses the Lua matcher.
+	cmp.build({ force = true })
+		:map(function()
+			vim.schedule(function()
+				require("blink.cmp.fuzzy").set_implementation("rust")
+				vim.notify("Building blink done", vim.log.levels.INFO)
+			end)
+		end)
+		:catch(function(err)
+			vim.schedule(function()
+				vim.notify("Building blink failed: " .. tostring(err), vim.log.levels.ERROR)
+			end)
+		end)
 end
 
 vim.api.nvim_create_autocmd("PackChanged", {
