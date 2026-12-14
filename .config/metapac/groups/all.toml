@@ -134,6 +134,7 @@ arch = { packages = [
   "strace", # Syscall tracer for debugging processes.
   "system-config-printer", # Graphical printer configuration tool.
   "t3code-bin", # T3 Chat/code assistant desktop app or CLI package for AI-assisted development.
+  "t3code-keyboard-bin", # Forked T3 Code desktop app (keyboard build); from the custom paru PKGBUILD repo [t3code-keyboard]. Conflicts with t3code-bin.
   "tailscale", # Mesh VPN client for private connectivity between your devices.
   "tailwindcss-language-server", # Language server for Tailwind CSS completions and diagnostics.
   "tealdeer", # Fast tldr client for concise command examples.
